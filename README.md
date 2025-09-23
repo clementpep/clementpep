@@ -1,16 +1,26 @@
-## Hi there 👋
+# 👋 Hi, I'm Clément Peponnet
 
-<!--
-**clementpep/clementpep** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**GenAI Senior Consultant | Generative AI & Agentic Systems | Tech Lead**
 
-Here are some ideas to get you started:
+I help organizations **leverage AI and Generative AI** from ideation to scalable deployment.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- 🔹 **Expertise:** GenAI, Agentic AI, MCP, FastMCP, Multi-Agent Workflows, Azure AI services.  
+- 🔹 **Full-stack:** FastAPI, Django, Flask, Streamlit, React, Docker, AKS
+- 🔹 **Certifications:**
+  - Azure AI Engineer Associate​
+  - Dataiku GenAI Practitioner​
+  - Hugging Face MCP Course
+- 🔹 **Highlights:** 
+  - Led GenAI and MCP MVPs for CAC40 clients  
+  - Built multi-agent climate risk analysis system (2nd prize, Hugging Face Hackathon)  
+  - Developed MCP-powered automated PowerPoint generation tool  
+
+📫 **Contact:** [LinkedIn](www.linkedin.com/in/clément-peponnet-b26906194) | Email: clement.peponnet@gmail.com
+
+---
+
+## ⚡ Pinned Projects
+- **[SentinelOne-MultiAgent](link)** – Multi-agent climate risk system with SmolAgent & Gradio
+- **[MCP-PowerPoint-Agent](link)** – Automated slide generation for enterprise use   (FastMCP)
+- **[GenAI-Document-Translator](link)** – Style-preserving document translation MVP (Azure AI Foundry, Mistral Large, Flask & React)  
+
