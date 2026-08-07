@@ -1,107 +1,51 @@
-<div align="center">
+# Clément Peponnet
 
-# Hi, I'm Clément Peponnet
+**Head of AI @ [Snetor](https://www.snetor.com/)** — polymer distribution and trading, ~€2B revenue, 3 continents.
 
-**Head of AI @ [SNETOR](https://www.snetor.com/) | AI & Data Transformation | Agentic Systems**
+I build the platform layer that turns enterprise AI ambition into systems a group can actually run: the cloud foundation, the governance, and the products on top. I am accountable for the strategy and I write the code — which is deliberate, because the person choosing between building and buying should be the person who maintains the result.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/clément-peponnet-b26906194)
-[![Email](https://img.shields.io/badge/Email-Contact-red?style=flat&logo=gmail)](mailto:clement.peponnet@gmail.com)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Portfolio-yellow?style=flat&logo=huggingface)](https://huggingface.co/spaces/clementpep/genai-portfolio)
-[![SNETOR GitHub](https://img.shields.io/badge/GitHub-SNETOR%20Org-181717?style=flat&logo=github)](https://github.com/snetor)
-
-</div>
+**[→ Full portfolio: clementpep.github.io](https://clementpep.github.io)**
 
 ---
 
-## About
+## What I am building now
 
-I lead **AI & data transformation** at **SNETOR**, an international leader in polymer import, distribution, and trading generating around **€2B in annual revenue**.
+| | |
+| --- | --- |
+| **Azure landing zone** | 100% Terraform, GitOps with OIDC federation, private networking end to end. Four applications in production on it. A full network re-addressing shipped as a pull request, no downtime. |
+| **Paved road** | One application is one YAML file — no subnet request, no ticket. Designed, built and applied in a day against a one-to-two week estimate. |
+| **CRM, self-hosted** | The group had none; ~170 salespeople ran on spreadsheets. Open source on the platform, Entra SSO, country partitioning. Avoided spend against commercial SaaS is in the mid-hundreds of thousands per year. |
+| **LLM gateway** | One governed door to the models: virtual keys per application, budgets, cost attribution, SSO. |
+| **Product data platform** | SAP and Fabric into an operational store, with AI-proposed and human-validated attribute values kept structurally separate. Built rather than bought, after benchmarking six approaches. |
+| **Agents in production paths** | Visit reports dictated into a mailbox in any language, extracted and written into the CRM. Zero data entry. |
+| **AI governance** | Six data classes, three deployment lanes, a seven-criterion promotion gate. The class of the data decides the lane, not the preference of the builder. |
 
-My work sits at the intersection of **strategy, data, software engineering, cloud platforms, and operations**: identifying high-impact business use cases, building the technical foundations behind them, and turning AI initiatives into scalable enterprise-grade systems.
+## Before
 
-Before joining SNETOR, I delivered dozens of AI and GenAI projects for enterprise clients at Wavestone, from early-stage prototypes to production-ready platforms.
+Four years at **Wavestone** delivering GenAI and agentic systems for large enterprises.
 
----
+- Internal agentic platform and central LLM gateway for **6,000+ consultants**
+- Twelve-agent workflow validating **80,000+ purchase requisitions a year** — processing time down ~98%, adopted as the group's reference agentic initiative
+- **2nd prize** in the AI Agents category at the Hugging Face × Gradio hackathon, among **600+ projects**
+- Three production **MCP servers** (FastMCP): governed web search, Microsoft 365 read/write, sandboxed Python interpreter
+- MCP-based slide generation product, secure GenAI document translation from MVP to a luxury-group deployment
 
-## Current Focus
+## Selected public repositories
 
-- Building AI platforms and internal tools for an international group
-- Designing **agentic systems**, multi-agent workflows, and tool-using LLM applications
-- Developing with **MCP (Model Context Protocol)** and custom AI integrations
-- Industrializing GenAI use cases with proper architecture, governance, evaluation, and deployment patterns
-- Bridging business needs with production software, data pipelines, and cloud infrastructure
+- **[sentinelone-hf-hackathon](https://github.com/clementpep/sentinelone-hf-hackathon)** — multi-agent climate risk platform, 2nd of 600+
+- **[litellm](https://github.com/clementpep/litellm)** — dockerised LLM proxy with per-key budgets and encrypted provider credentials
+- **[yeu-bar-fishing](https://github.com/clementpep/yeu-bar-fishing)** — tides, weather and condition-aware recommendations for sea bass anglers
+- **[amap-app](https://github.com/clementpep/amap-app)** — Flutter app for community-supported agriculture baskets
 
----
+## Stack
 
-## Technical Expertise
+`Python` `TypeScript` `FastAPI` `React` `Terraform` `Docker` `Azure` `Microsoft Fabric` `SAP` `PostgreSQL` `MCP` `LangGraph` `LiteLLM`
 
-### AI Engineering
+## Credentials
 
-![Generative AI](https://img.shields.io/badge/Generative_AI-Expert-green?style=flat)
-![Agentic AI](https://img.shields.io/badge/Agentic_AI-Expert-green?style=flat)
-![MCP](https://img.shields.io/badge/MCP-Model_Context_Protocol-green?style=flat)
-![Azure AI](https://img.shields.io/badge/Azure_AI-Ecosystem-0078D4?style=flat&logo=microsoftazure&logoColor=white)
-
-- LLM applications, RAG, prompt engineering, evaluation, and AI product delivery
-- Multi-agent architectures, orchestration, tool use, and workflow automation
-- MCP servers, FastMCP, AI connectors, and enterprise integration patterns
-- Azure OpenAI, Azure AI Search, Azure Functions, AKS, and cloud-native AI systems
-
-### Software & Cloud
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat&logo=terraform&logoColor=white)
-
-- Backend: Python, FastAPI, Django, Flask, LangChain, LangGraph
-- Frontend: React, Streamlit, Gradio
-- Data: SQL, NoSQL, vector databases, APIs, data extraction and automation
-- DevOps: Docker, GitHub Actions, Terraform, Azure, CI/CD, cloud infrastructure
+Azure AI Engineer Associate (Microsoft, 2024) · GenAI Practitioner (Dataiku, 2024) · Model Context Protocol (Hugging Face, 2025)
+Arts et Métiers ParisTech, engineering degree — silver medal · ÉTS Montréal, data science
 
 ---
 
-## Highlights
-
-### Winner - International Hugging Face Agentic AI Hackathon
-
-Won an international **Agentic AI Hackathon organized with Hugging Face**, competing among thousands of participants, with a multi-agent climate risk analysis system built around agentic workflows and real-time environmental data processing.
-
-### Head of AI & GitHub Org Owner @ SNETOR
-
-Owner of the [SNETOR GitHub organization](https://github.com/snetor), where we build and industrialize the technical foundations for AI, data, cloud, and automation initiatives across the group.
-
-### Enterprise AI Delivery
-
-Delivered AI, GenAI, and MCP-based systems across multiple enterprise contexts, covering strategy, architecture, hands-on engineering, deployment, and adoption.
-
----
-
-## Certifications
-
-<div align="center">
-
-| Certification | Organization | Year |
-|--------------|--------------|------|
-| **Azure AI Engineer Associate** | Microsoft | 2024 |
-| **Dataiku GenAI Practitioner** | Dataiku | 2024 |
-| **Hugging Face MCP Course** | Hugging Face | 2024 |
-
-</div>
-
----
-
-## Featured Links
-
-- [SNETOR GitHub Organization](https://github.com/snetor)
-- [GenAI & Agentic Portfolio](https://huggingface.co/spaces/clementpep/genai-portfolio)
-- [LinkedIn](https://www.linkedin.com/in/clément-peponnet-b26906194)
-
----
-
-<div align="center">
-
-**Building AI systems that move from promising demos to durable business impact.**
-
-</div>
+[Portfolio](https://clementpep.github.io) · [LinkedIn](https://www.linkedin.com/in/clément-peponnet-b26906194) · [Snetor org](https://github.com/snetor) · clement.peponnet@gmail.com
