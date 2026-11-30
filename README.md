@@ -31,10 +31,10 @@ Most of my work lives in private repositories at Snetor, so the calendar is the 
 | --- | --- |
 | **Azure landing zone** | 100% Terraform, GitOps with OIDC federation, private networking end to end. Four applications in production on it. |
 | **Paved road** | One application is one YAML file. No subnet request, no ticket. Built and applied in a day against a two-week estimate. |
-| **CRM, self-hosted** | The group had none; ~170 salespeople ran on spreadsheets. Open source, Entra SSO, mid-six-figure annual spend avoided. |
+| **CRM, self-hosted** | The group had none; ~170 salespeople ran on spreadsheets. Open source, Entra SSO, built on the landing zone; sales roll-out postponed. |
 | **LLM gateway** | One governed door to the models: virtual keys per application, budgets, cost attribution, SSO. |
 | **Product data platform** | SAP and Fabric into an operational store. Built rather than bought, after benchmarking six approaches. |
-| **Agents in production** | Visit reports dictated in any language, extracted from a mailbox, written into the CRM. Zero data entry. |
+| **Visit-report agent** | Visit reports dictated in any language, extracted from a mailbox, written into the CRM. Proven end to end; zero data entry. |
 | **AI governance** | Six data classes, three deployment lanes, a seven-criterion promotion gate. The data decides the lane, not the builder. |
 
 ## Stack
