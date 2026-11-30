@@ -1,9 +1,9 @@
 <a href="https://clementpep.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/header-dark.svg"><img src="assets/generated/header-light.svg" alt="Clément Peponnet — Head of AI at Snetor. Live streak and contribution count." width="100%"></picture></a>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-clementpep.github.io-c08a3e?style=flat-square&labelColor=0a0c0b)](https://clementpep.github.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Clément_Peponnet-c08a3e?style=flat-square&logo=linkedin&logoColor=e7e5de&labelColor=0a0c0b)](https://www.linkedin.com/in/clément-peponnet-b26906194)
-[![Email](https://img.shields.io/badge/Email-clement.peponnet@gmail.com-c08a3e?style=flat-square&logo=gmail&logoColor=e7e5de&labelColor=0a0c0b)](mailto:clement.peponnet@gmail.com)
-![Based in Paris, France](https://img.shields.io/badge/Based_in-Paris,_France-7c8480?style=flat-square&labelColor=0a0c0b)
+[![Portfolio](https://img.shields.io/badge/Portfolio-clementpep.github.io-007d36?style=flat-square&labelColor=152b47)](https://clementpep.github.io)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Clément_Peponnet-007d36?style=flat-square&logo=linkedin&logoColor=ffffff&labelColor=152b47)](https://www.linkedin.com/in/clément-peponnet-b26906194)
+[![Email](https://img.shields.io/badge/Email-clement.peponnet@gmail.com-007d36?style=flat-square&logo=gmail&logoColor=ffffff&labelColor=152b47)](mailto:clement.peponnet@gmail.com)
+![Based in Paris, France](https://img.shields.io/badge/Based_in-Paris,_France-4a5a6e?style=flat-square&labelColor=152b47)
 
 **Head of AI @ [Snetor](https://www.snetor.com/)** — polymer distribution and trading, ~€2B revenue, 3 continents.
 

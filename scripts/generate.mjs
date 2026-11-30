@@ -198,6 +198,33 @@ const THEMES = {
   },
 };
 
+/*
+ * The header wears the Snetor charter (navy #152B47, green #007D36, pastel
+ * #8CCAAE). Its 26-week strip is activity, so it keeps GitHub's greens.
+ */
+const HEADER_THEMES = {
+  dark: {
+    bg: '#152b47',
+    border: '#2a4262',
+    text: '#ffffff',
+    muted: '#aeb9c6',
+    faint: '#7e8a9a',
+    accent: '#8ccaae',
+    accentText: '#8ccaae',
+    levels: ['#1d3250', '#0e4429', '#006d32', '#26a641', '#39d353'],
+  },
+  light: {
+    bg: '#ffffff',
+    border: '#d3dae2',
+    text: '#152b47',
+    muted: '#4a5a6e',
+    faint: '#7e8a9a',
+    accent: '#007d36',
+    accentText: '#007d36',
+    levels: ['#e6ebf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
+  },
+};
+
 const FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif`;
 const MONO = `ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace`;
 
@@ -682,7 +709,7 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
   for (const [name, theme] of Object.entries(THEMES)) {
     clipSeq = 0;
-    writeFileSync(join(OUT_DIR, `header-${name}.svg`), header(s, theme));
+    writeFileSync(join(OUT_DIR, `header-${name}.svg`), header(s, { ...theme, ...HEADER_THEMES[name] }));
     writeFileSync(join(OUT_DIR, `stats-${name}.svg`), stats(s, theme));
     writeFileSync(join(OUT_DIR, `growth-${name}.svg`), growth(s, theme));
     writeFileSync(join(OUT_DIR, `weekdays-${name}.svg`), weekdays(s, theme));
