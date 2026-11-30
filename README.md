@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Clément Peponnet — Head of AI at Snetor" width="100%" />
+<a href="https://clementpep.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/header-dark.svg"><img src="assets/generated/header-light.svg" alt="Clément Peponnet — Head of AI at Snetor. Live streak and contribution count." width="100%"></picture></a>
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-clementpep.github.io-c08a3e?style=flat-square&labelColor=0a0c0b)](https://clementpep.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Clément_Peponnet-c08a3e?style=flat-square&logo=linkedin&logoColor=e7e5de&labelColor=0a0c0b)](https://www.linkedin.com/in/clément-peponnet-b26906194)
@@ -10,6 +10,18 @@
 I build the platform layer that turns enterprise AI ambition into systems a group can actually run. I am accountable for the strategy and I write the code — deliberate, because the person choosing between building and buying should be the person who maintains the result.
 
 **[→ The full story, with the numbers: clementpep.github.io](https://clementpep.github.io)**
+
+## Activity
+
+Most of my work lives in private repositories at Snetor, so the calendar is the honest public trace. These cards are redrawn every night from it by [`scripts/generate.mjs`](scripts/generate.mjs) — no third-party service, no token beyond the repository's own.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg"><img src="assets/generated/stats-light.svg" alt="Contributions in the last 12 months, current and longest streak, best day, active days and weekly trend" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/growth-dark.svg"><img src="assets/generated/growth-light.svg" alt="Contributions per year" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/weekdays-dark.svg"><img src="assets/generated/weekdays-light.svg" alt="Average contributions per weekday" width="49%"></picture>
+
+<a href="https://clementpep.github.io/#activity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/skyline-dark.svg"><img src="assets/generated/skyline-light.svg" alt="The last 12 months of contributions as an isometric skyline" width="100%"></picture></a>
+
+<p align="center"><a href="https://clementpep.github.io/#activity"><b>→ Fly around it in 3D on clementpep.github.io</b></a></p>
 
 ---
 
