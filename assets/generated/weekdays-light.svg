@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="320" viewBox="0 0 590 320" role="img" aria-label="Average contributions per weekday, busiest Mon.">
+<title>Average contributions per weekday, busiest Mon.</title>
+<style>
+  text { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif; }
+  .mono { font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; }
+  .grow-y { transform-box: fill-box; transform-origin: 50% 100%; animation: grow-y 900ms cubic-bezier(.22,1,.36,1) both; }
+  .grow-x { transform-box: fill-box; transform-origin: 0% 50%; animation: grow-x 1100ms cubic-bezier(.22,1,.36,1) both; }
+  .lift { animation: lift 900ms cubic-bezier(.22,1,.36,1) both; }
+  .roll { animation: roll 1800ms cubic-bezier(.16,1,.3,1) both; }
+  .fade { animation: fade 700ms ease-out both; }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop 500ms cubic-bezier(.34,1.56,.64,1) both; }
+  .draw { stroke-dasharray: 1; animation: draw 2200ms cubic-bezier(.65,0,.35,1) both; }
+  .ring { animation: ring 1800ms cubic-bezier(.16,1,.3,1) both; }
+  .pulse { animation: pulse 1.6s ease-in-out infinite; }
+  .glow { transform-box: fill-box; transform-origin: center; animation: glow 2.4s ease-out infinite; }
+  @keyframes grow-y { from { transform: scaleY(0); } }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  @keyframes lift { from { transform: translateY(0); } }
+  @keyframes roll { from { transform: translateY(0); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop { from { transform: scale(0); opacity: 0; } }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes ring { from { stroke-dashoffset: 100; } }
+  @keyframes pulse { 50% { opacity: .25; } }
+  @keyframes glow { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  
+</style>
+<rect x="0.5" y="0.5" width="589" height="319" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<text class="mono" x="40" y="50" font-size="12" letter-spacing="1.8" fill="#59636e">AVERAGE PER WEEKDAY</text>
+<text x="40" y="78" font-size="14" fill="#818b98">Busiest: Mon · weekends included</text>
+<text x="78" y="118" font-size="13" fill="#59636e" text-anchor="end">Mon</text>
+<rect class="grow-x" style="animation-delay:300ms" x="92" y="104" width="402" height="18" rx="4" fill="#216e39"/>
+<text class="fade" style="animation-delay:1100ms" x="504" y="118" font-size="13" font-weight="600" fill="#1f2328">27.0</text>
+<text x="78" y="145" font-size="13" fill="#59636e" text-anchor="end">Tue</text>
+<rect class="grow-x" style="animation-delay:410ms" x="92" y="131" width="307.2" height="18" rx="4" fill="#30a14e"/>
+<text class="fade" style="animation-delay:1210ms" x="409.2" y="145" font-size="13" font-weight="600" fill="#1f2328">20.6</text>
+<text x="78" y="172" font-size="13" fill="#59636e" text-anchor="end">Wed</text>
+<rect class="grow-x" style="animation-delay:520ms" x="92" y="158" width="379.6" height="18" rx="4" fill="#30a14e"/>
+<text class="fade" style="animation-delay:1320ms" x="481.6" y="172" font-size="13" font-weight="600" fill="#1f2328">25.5</text>
+<text x="78" y="199" font-size="13" fill="#59636e" text-anchor="end">Thu</text>
+<rect class="grow-x" style="animation-delay:630ms" x="92" y="185" width="370.2" height="18" rx="4" fill="#30a14e"/>
+<text class="fade" style="animation-delay:1430ms" x="472.2" y="199" font-size="13" font-weight="600" fill="#1f2328">24.8</text>
+<text x="78" y="226" font-size="13" fill="#59636e" text-anchor="end">Fri</text>
+<rect class="grow-x" style="animation-delay:740ms" x="92" y="212" width="378.2" height="18" rx="4" fill="#30a14e"/>
+<text class="fade" style="animation-delay:1540ms" x="480.2" y="226" font-size="13" font-weight="600" fill="#1f2328">25.4</text>
+<text x="78" y="253" font-size="13" fill="#59636e" text-anchor="end">Sat</text>
+<rect class="grow-x" style="animation-delay:850ms" x="92" y="239" width="78.5" height="18" rx="4" fill="#9be9a8"/>
+<text class="fade" style="animation-delay:1650ms" x="180.5" y="253" font-size="13" font-weight="600" fill="#1f2328">5.3</text>
+<text x="78" y="280" font-size="13" fill="#59636e" text-anchor="end">Sun</text>
+<rect class="grow-x" style="animation-delay:960ms" x="92" y="266" width="217.8" height="18" rx="4" fill="#40c463"/>
+<text class="fade" style="animation-delay:1760ms" x="319.8" y="280" font-size="13" font-weight="600" fill="#1f2328">14.6</text>
+</svg>
