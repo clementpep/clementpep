@@ -39,11 +39,11 @@
 <rect class="grow-x" style="animation-delay:520ms" x="92" y="158" width="355.4" height="18" rx="4" fill="#30a14e"/>
 <text class="fade" style="animation-delay:1320ms" x="457.4" y="172" font-size="13" font-weight="600" fill="#1f2328">26.4</text>
 <text x="78" y="199" font-size="13" fill="#59636e" text-anchor="end">Thu</text>
-<rect class="grow-x" style="animation-delay:630ms" x="92" y="185" width="328.2" height="18" rx="4" fill="#30a14e"/>
-<text class="fade" style="animation-delay:1430ms" x="430.2" y="199" font-size="13" font-weight="600" fill="#1f2328">24.4</text>
+<rect class="grow-x" style="animation-delay:630ms" x="92" y="185" width="349.2" height="18" rx="4" fill="#30a14e"/>
+<text class="fade" style="animation-delay:1430ms" x="451.2" y="199" font-size="13" font-weight="600" fill="#1f2328">26.0</text>
 <text x="78" y="226" font-size="13" fill="#59636e" text-anchor="end">Fri</text>
-<rect class="grow-x" style="animation-delay:740ms" x="92" y="212" width="341.5" height="18" rx="4" fill="#30a14e"/>
-<text class="fade" style="animation-delay:1540ms" x="443.5" y="226" font-size="13" font-weight="600" fill="#1f2328">25.4</text>
+<rect class="grow-x" style="animation-delay:740ms" x="92" y="212" width="335.3" height="18" rx="4" fill="#30a14e"/>
+<text class="fade" style="animation-delay:1540ms" x="437.3" y="226" font-size="13" font-weight="600" fill="#1f2328">24.9</text>
 <text x="78" y="253" font-size="13" fill="#59636e" text-anchor="end">Sat</text>
 <rect class="grow-x" style="animation-delay:850ms" x="92" y="239" width="70.9" height="18" rx="4" fill="#9be9a8"/>
 <text class="fade" style="animation-delay:1650ms" x="172.9" y="253" font-size="13" font-weight="600" fill="#1f2328">5.3</text>
