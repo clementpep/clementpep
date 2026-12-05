@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Clément Peponnet — Head of AI at Snetor. 69-day streak, 7,826 contributions in the last 12 months.">
-<title>Clément Peponnet — Head of AI at Snetor. 69-day streak, 7,826 contributions in the last 12 months.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Clément Peponnet — Head of AI at Snetor. 70-day streak, 7,860 contributions in the last 12 months.">
+<title>Clément Peponnet — Head of AI at Snetor. 70-day streak, 7,860 contributions in the last 12 months.</title>
 <style>
   text { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif; }
   .mono { font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; }
@@ -42,8 +42,8 @@
 </rect>
 <g class="fade" style="animation-delay:500ms">
   <circle class="pulse" cx="70" cy="226" r="5" fill="#007d36"/>
-  <text class="mono" x="84" y="231" font-size="14.5" fill="#152b47">69-day streak</text>
-  <text class="mono" x="214.5" y="231" font-size="14.5" fill="#4a5a6e">7,826 contributions in the last 12 months</text>
+  <text class="mono" x="84" y="231" font-size="14.5" fill="#152b47">70-day streak</text>
+  <text class="mono" x="214.5" y="231" font-size="14.5" fill="#4a5a6e">7,860 contributions in the last 12 months</text>
 </g>
 <rect class="pop" style="animation-delay:300ms" x="684.5" y="74" width="14" height="14" rx="3" fill="#30a14e"><title>26 contributions on 7 Jun 2026</title></rect>
 <rect class="pop" style="animation-delay:328ms" x="684.5" y="91.5" width="14" height="14" rx="3" fill="#30a14e"><title>15 contributions on 8 Jun 2026</title></rect>
@@ -225,6 +225,7 @@
 <rect class="pop" style="animation-delay:1056ms" x="1122" y="109" width="14" height="14" rx="3" fill="#216e39"><title>121 contributions on 1 Dec 2026</title></rect>
 <rect class="pop" style="animation-delay:1084ms" x="1122" y="126.5" width="14" height="14" rx="3" fill="#216e39"><title>49 contributions on 2 Dec 2026</title></rect>
 <rect class="pop" style="animation-delay:1112ms" x="1122" y="144" width="14" height="14" rx="3" fill="#216e39"><title>61 contributions on 3 Dec 2026</title></rect>
-<rect class="pop" style="animation-delay:1140ms" x="1122" y="161.5" width="14" height="14" rx="3" fill="#9be9a8"><title>1 contributions on 4 Dec 2026</title></rect><rect class="glow" style="animation-delay:1740ms" x="1122" y="161.5" width="14" height="14" rx="3" fill="none" stroke="#007d36" stroke-width="1.5"/>
-<text class="mono fade" style="animation-delay:1200ms" x="1136" y="214.5" font-size="11.5" fill="#7e8a9a" text-anchor="end">last 26 weeks · updated 4 Dec 2026</text>
+<rect class="pop" style="animation-delay:1140ms" x="1122" y="161.5" width="14" height="14" rx="3" fill="#216e39"><title>52 contributions on 4 Dec 2026</title></rect>
+<rect class="pop" style="animation-delay:1168ms" x="1122" y="179" width="14" height="14" rx="3" fill="#40c463"><title>6 contributions on 5 Dec 2026</title></rect><rect class="glow" style="animation-delay:1768ms" x="1122" y="179" width="14" height="14" rx="3" fill="none" stroke="#007d36" stroke-width="1.5"/>
+<text class="mono fade" style="animation-delay:1200ms" x="1136" y="214.5" font-size="11.5" fill="#7e8a9a" text-anchor="end">last 26 weeks · updated 5 Dec 2026</text>
 </svg>
