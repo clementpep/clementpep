@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the animated SVGs shown on the GitHub profile.
+ * Builds the SVGs shown on the GitHub profile.
  *
  *   node scripts/generate.mjs            fetch the calendar, then render
  *   node scripts/generate.mjs --offline  render from data/contributions.json
@@ -19,7 +19,7 @@
 import { execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = join(ROOT, 'data', 'contributions.json');
@@ -65,20 +65,24 @@ async function fetchCalendar() {
 
   // The API caps a collection at one year, so walk the account year by year.
   for (let year = startYear; year <= now.getUTCFullYear(); year++) {
-    const to = year === now.getUTCFullYear() ? now : new Date(Date.UTC(year, 11, 31, 23, 59, 59));
-    const data = await graphql(YEAR_QUERY, {
+    const data = year === now.getUTCFullYear() ? first : await graphql(YEAR_QUERY, {
       login: LOGIN,
       from: new Date(Date.UTC(year, 0, 1)).toISOString(),
-      to: to.toISOString(),
+      to: new Date(Date.UTC(year, 11, 31, 23, 59, 59)).toISOString(),
     });
     for (const week of data.user.contributionsCollection.contributionCalendar.weeks) {
-      for (const day of week.contributionDays) byDate.set(day.date, day.contributionCount);
+      for (const day of week.contributionDays) {
+        if (day.date.startsWith(year + '-') && day.date <= iso(now)) byDate.set(day.date, day.contributionCount);
+      }
     }
   }
 
   const days = [...byDate.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, count]) => ({ date, count }));
+  if (days[0]?.date !== startYear + '-01-01' || days.at(-1)?.date !== iso(now)) {
+    throw new Error('Missing beginning or end of the contribution calendar');
+  }
   return { login: LOGIN, generatedAt: now.toISOString(), days };
 }
 
@@ -95,18 +99,26 @@ const pretty = (date) => {
 };
 
 export function computeStats({ days }) {
+  if (!days.length) throw new Error('Empty contribution calendar');
   const today = days.at(-1).date;
-  const todayDate = parse(today);
-
-  // The grid GitHub draws: 53 columns, each a Sunday-to-Saturday week.
-  const gridStart = new Date(todayDate.getTime() - 52 * 7 * DAY_MS - todayDate.getUTCDay() * DAY_MS);
-  const index = new Map(days.map((d, i) => [d.date, i]));
-  const grid = [];
-  for (let t = gridStart.getTime(); t <= todayDate.getTime(); t += DAY_MS) {
-    const date = iso(new Date(t));
-    const offset = Math.round((t - gridStart.getTime()) / DAY_MS);
-    grid.push({ date, count: days[index.get(date)]?.count ?? 0, week: Math.floor(offset / 7), weekday: offset % 7 });
+  // Gaps in a failed fetch must never appear as days with zero activity.
+  for (const [i, day] of days.entries()) {
+    if (!Number.isSafeInteger(day.count) || day.count < 0 ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || iso(parse(day.date)) !== day.date ||
+        (i > 0 && parse(day.date) - parse(days[i - 1].date) !== DAY_MS)) {
+      throw new Error('Invalid or incomplete contribution calendar');
+    }
   }
+
+  // The visible days and the headline use the exact same trailing window.
+  // Align the first column with Sunday without adding any extra days.
+  const lastYear = days.slice(-365);
+  const firstDay = parse(lastYear[0].date).getUTCDay();
+  const grid = lastYear.map((day, i) => ({
+    ...day,
+    week: Math.floor((firstDay + i) / 7),
+    weekday: (firstDay + i) % 7,
+  }));
 
   // Levels the way GitHub sets them: quartiles of the non-zero days.
   const nonZero = grid.map((d) => d.count).filter(Boolean).sort((a, b) => a - b);
@@ -114,8 +126,6 @@ export function computeStats({ days }) {
   const cuts = [q(0.25), q(0.5), q(0.75)];
   for (const d of grid) d.level = d.count === 0 ? 0 : d.count <= cuts[0] ? 1 : d.count <= cuts[1] ? 2 : d.count <= cuts[2] ? 3 : 4;
 
-  const yearAgo = iso(new Date(todayDate.getTime() - 365 * DAY_MS));
-  const lastYear = days.filter((d) => d.date > yearAgo);
   const total = lastYear.reduce((s, d) => s + d.count, 0);
   const active = lastYear.filter((d) => d.count > 0).length;
   const best = lastYear.reduce((a, b) => (b.count > a.count ? b : a));
@@ -142,7 +152,7 @@ export function computeStats({ days }) {
   for (const d of days) years.set(d.date.slice(0, 4), (years.get(d.date.slice(0, 4)) ?? 0) + d.count);
   const allTime = [...years.values()].reduce((a, b) => a + b, 0);
 
-  // Monday-first average per weekday, over the last 52 weeks.
+  // Monday-first average per weekday, over the visible window.
   const weekdaySum = Array(7).fill(0);
   const weekdayN = Array(7).fill(0);
   for (const d of lastYear) {
@@ -173,55 +183,28 @@ export function computeStats({ days }) {
 
 /* ----------------------------------------------------------------- themes -- */
 
-const THEMES = {
+export const THEMES = {
   dark: {
-    bg: '#0d1117',
-    panel: '#161b22',
-    border: '#30363d',
-    text: '#e6edf3',
-    muted: '#9198a1',
-    faint: '#656c76',
-    accent: '#39d353',
-    accentText: '#3fb950',
-    levels: ['#1f2630', '#0e4429', '#006d32', '#26a641', '#39d353'],
+    bg: '#090d0f',
+    panel: '#121618',
+    border: '#493b34',
+    text: '#f4efe7',
+    muted: '#cec9c1',
+    faint: '#b7afa6',
+    accent: '#edb480',
+    accentText: '#f5d7b3',
+    levels: ['#2a2521', '#79422f', '#b2603c', '#e3955d', '#f5d7b3'],
   },
   light: {
-    bg: '#ffffff',
-    panel: '#f6f8fa',
-    border: '#d1d9e0',
-    text: '#1f2328',
-    muted: '#59636e',
-    faint: '#818b98',
-    accent: '#2da44e',
-    accentText: '#1a7f37',
-    levels: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
-  },
-};
-
-/*
- * The header wears the Snetor charter (navy #152B47, green #007D36, pastel
- * #8CCAAE). Its 26-week strip is activity, so it keeps GitHub's greens.
- */
-const HEADER_THEMES = {
-  dark: {
-    bg: '#152b47',
-    border: '#2a4262',
-    text: '#ffffff',
-    muted: '#aeb9c6',
-    faint: '#7e8a9a',
-    accent: '#8ccaae',
-    accentText: '#8ccaae',
-    levels: ['#1d3250', '#0e4429', '#006d32', '#26a641', '#39d353'],
-  },
-  light: {
-    bg: '#ffffff',
-    border: '#d3dae2',
-    text: '#152b47',
-    muted: '#4a5a6e',
-    faint: '#7e8a9a',
-    accent: '#007d36',
-    accentText: '#007d36',
-    levels: ['#e6ebf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
+    bg: '#fffaf3',
+    panel: '#f5eee5',
+    border: '#dfcfbf',
+    text: '#241f1b',
+    muted: '#54463d',
+    faint: '#675447',
+    accent: '#9a4921',
+    accentText: '#85421d',
+    levels: ['#e7ded2', '#fabf83', '#dc8950', '#b55c30', '#823718'],
   },
 };
 
@@ -512,7 +495,7 @@ ${rollingNumber(pct, ringCx - 8, ringCy + 12, 34, t.text, 800, 'middle')}
   }
 
   const spark = `<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.accent}" stop-opacity=".35"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient></defs>
-<text class="mono fade" style="animation-delay:700ms" x="${cx0}" y="${sy + 34}" font-size="12" letter-spacing="1.8" fill="${t.muted}">CONTRIBUTIONS PER WEEK · LAST 52 WEEKS</text>
+<text class="mono fade" style="animation-delay:700ms" x="${cx0}" y="${sy + 34}" font-size="12" letter-spacing="1.8" fill="${t.muted}">CONTRIBUTIONS PER WEEK · LAST 365 DAYS</text>
 ${[0.5, 1].map((f) => `<line x1="${cx0}" x2="${cx1}" y1="${r1(cy1 - (cy1 - cy0) * f)}" y2="${r1(cy1 - (cy1 - cy0) * f)}" stroke="${t.border}" stroke-dasharray="3 5"/><text x="${cx1 + 6}" y="${r1(cy1 - (cy1 - cy0) * f + 4)}" font-size="11" fill="${t.faint}">${Math.round(maxW * f)}</text>`).join('')}
 <line x1="${cx0}" x2="${cx1}" y1="${cy1}" y2="${cy1}" stroke="${t.border}"/>
 <path class="fade" style="animation-delay:1800ms;animation-duration:1200ms" d="${area}" fill="url(#area)"/>
@@ -595,101 +578,135 @@ ${rows}`;
 /* --------------------------------------------------------------- skyline -- */
 
 /**
- * The last 53 weeks as an isometric city. Weeks run along u, weekdays along v;
- * each day is a prism whose height follows the square root of its count, so a
- * 150-contribution day stands out without flattening every ordinary one.
- *
- * Painter's order: both visible side faces point towards the viewer, so
- * drawing by increasing week + weekday puts every prism after the ones behind
- * it. Side faces are rects in a skewed frame, which lets a plain scaleY grow
- * them from the ground; the top face rides up on a translateY.
+ * The profile uses an image link, so each face is projected here rather than
+ * relying on JavaScript in the README. A shared, sloping week axis and a
+ * seven-row weekday axis give every contribution day its own solid.
  */
-function skyline(s, t) {
+export function skyline(s, t) {
   const W = 1200;
-  const H = 620;
-  const u = [17.5, 5.6];
-  const v = [-9.5, 8.4];
-  const maxH = 170;
-  const max = s.best.count;
-  const ox = 150;
-  const oy = 232;
-  const pos = (week, day) => [ox + week * u[0] + day * v[0], oy + week * u[1] + day * v[1]];
-  const height = (c) => (c === 0 ? 2 : 4 + maxH * Math.sqrt(c / max));
-  const angU = (Math.atan2(u[1], u[0]) * 180) / Math.PI;
-  const angV = (Math.atan2(v[1], v[0]) * 180) / Math.PI;
-  const lenU = Math.hypot(...u);
-  const lenV = Math.hypot(...v);
+  const ux = 19, uy = 5, vx = -10, vy = 9;
+  const left = 131, maxHeight = 154;
+  const peak = s.grid.find(d => d.date === s.best.date);
+  // Move the label to the far side if it would otherwise run off the edge.
+  // Reserve its headroom even when the peak is in one of the first weeks.
+  const px = left + (peak.week + .5) * ux + (peak.weekday + .5) * vx;
+  const direction = px < 720 ? 1 : -1;
+  const tx = r1(px + direction * 70);
+  const labelLeft = direction > 0 ? px : tx - 370;
+  const baseline = r1(276 - maxHeight - 30 + Math.max(0, labelLeft - left) * uy / ux);
+  const extra = Math.max(0, Math.ceil(175 - baseline));
+  const top = 276 + extra;
+  const H = 650 + extra;
+  const coords = (week, day) => [left + week * ux + day * vx, top + week * uy + day * vy];
+  const height = count => count === 0 ? 2 : 5 + (maxHeight - 5) * Math.sqrt(count / s.best.count);
+  const position = v => v.map(r1).join(',');
+  const edge = (origin, dx, dy) => position([origin[0] + dx, origin[1] + dy]);
+  const title = `${fmt(s.total)} contributions over ${s.activeDays} days. ${s.active} active days. ${s.current.length}-day streak. Peak of ${s.best.count} on ${pretty(s.best.date)}.`;
+  const dates = `${pretty(s.grid[0].date)} – ${pretty(s.today)}`;
 
+  // Side planes share the same light source. Definitions are reused for all
+  // 365 days instead of emitting a gradient for every individual face.
+  const surfaces = t.levels.map((color, i) => `
+    <linearGradient id="face${i}" x2="0" y2="1">
+      <stop stop-color="${shade(color, 1.01)}"/>
+      <stop offset=".18" stop-color="${shade(color, .89)}"/>
+      <stop offset="1" stop-color="${shade(color, .60)}"/>
+    </linearGradient>
+    <linearGradient id="side${i}" x2="0" y2="1">
+      <stop stop-color="${shade(color, .71)}"/>
+      <stop offset=".62" stop-color="${shade(color, .44)}"/>
+      <stop offset="1" stop-color="${shade(color, .53)}"/>
+    </linearGradient>
+    <linearGradient id="cap${i}" x2="1" y2="1">
+      <stop stop-color="${shade(color, 1.38)}"/>
+      <stop offset="1" stop-color="${color}"/>
+    </linearGradient>`).join('');
+
+  // Back-to-front paint order prevents the sides of distant columns from
+  // showing through closer ones. Leave a fine seam between neighbouring days.
   const cells = [...s.grid].sort((a, b) => a.week + a.weekday - (b.week + b.weekday) || a.week - b.week);
-  const prisms = cells
-    .map((d) => {
-      const [x, y] = pos(d.week, d.weekday);
-      const h = height(d.count);
-      const top = t.levels[d.level];
-      const faceU = shade(top, 0.72);
-      const faceV = shade(top, 0.86);
-      const delay = 200 + (d.week + d.weekday) * 32;
-      const anim = `animation-delay:${delay}ms`;
-      const p0 = [x, y];
-      const p1 = [x + u[0], y + u[1]];
-      const p2 = [x + u[0] + v[0], y + u[1] + v[1]];
-      const p3 = [x + v[0], y + v[1]];
-      const pts = (arr) => arr.map((p) => `${r1(p[0])},${r1(p[1])}`).join(' ');
-      // Face along +u (front-left edge p3→p2) and face along +v (right edge p1→p2).
-      const frontU = `<g transform="matrix(${r1(u[0] / lenU * 1000) / 1000} ${r1(u[1] / lenU * 1000) / 1000} 0 1 ${r1(p3[0])} ${r1(p3[1])})"><rect class="grow-y" style="${anim}" x="0" y="${r1(-h)}" width="${r1(lenU)}" height="${r1(h)}" fill="${faceV}"/></g>`;
-      const frontV = `<g transform="matrix(${r1(v[0] / lenV * 1000) / 1000} ${r1(v[1] / lenV * 1000) / 1000} 0 1 ${r1(p1[0])} ${r1(p1[1])})"><rect class="grow-y" style="${anim}" x="0" y="${r1(-h)}" width="${r1(lenV)}" height="${r1(h)}" fill="${faceU}"/></g>`;
-      const topFace = `<polygon class="lift" style="${anim};transform:translateY(${r1(-h)}px)" points="${pts([p0, p1, p2, p3])}" fill="${top}"><title>${esc(`${d.count} contributions on ${pretty(d.date)}`)}</title></polygon>`;
-      const glow =
-        d.date === s.today
-          ? `<polygon class="glow" style="animation-delay:${delay + 900}ms;transform-origin:${r1((p0[0] + p2[0]) / 2)}px ${r1((p0[1] + p2[1]) / 2 - h)}px;transform-box:view-box" points="${pts([p0, p1, p2, p3].map(([a, b]) => [a, b - h]))}" fill="none" stroke="${t.accent}" stroke-width="2"/>`
-          : '';
-      return frontU + frontV + topFace + glow;
-    })
-    .join('\n');
+  const gap = .045;
+  const prisms = cells.map(d => {
+    const h = height(d.count);
+    const a = coords(d.week + gap, d.weekday + gap);
+    const b = coords(d.week + 1 - gap, d.weekday + gap);
+    const c = coords(d.week + 1 - gap, d.weekday + 1 - gap);
+    const e = coords(d.week + gap, d.weekday + 1 - gap);
+    const vertices = [a, b, c, e].map(p => edge(p, 0, -h));
+    const label = `${pretty(d.date)} · ${fmt(d.count)} ${d.count === 1 ? 'contribution' : 'contributions'}`;
+    return `<g><title>${label}</title><path d="M${vertices[3]}L${vertices[2]} ${position(c)} ${position(e)}Z" fill="url(#face${d.level})"/><path d="M${vertices[1]}L${vertices[2]} ${position(c)} ${position(b)}Z" fill="url(#side${d.level})"/><path d="M${vertices.join('L')}Z" fill="url(#cap${d.level})" stroke="#fff1df" stroke-opacity=".33" stroke-width=".7"/></g>`;
+  }).join('\n');
 
-  // Month labels along the front edge (weekday 6 side).
-  const labels = [];
-  let lastMonth = -1;
-  for (const g of s.grid) {
-    if (g.weekday !== 6) continue;
-    const m = parse(g.date).getUTCMonth();
-    if (m !== lastMonth) {
-      const [x, y] = pos(g.week, 7);
-      labels.push(`<text x="${r1(x + 4)}" y="${r1(y + 22)}" font-size="12" fill="${t.faint}" transform="rotate(${r1(angU)} ${r1(x + 4)} ${r1(y + 22)})">${MONTHS[m]}</text>`);
+  const monthTicks = [];
+  for (const day of s.grid) {
+    if (!day.date.endsWith('-01')) continue;
+    const week = day.week + day.weekday / 7;
+    const [x, y] = coords(week, 7);
+    const label = MONTHS[parse(day.date).getUTCMonth()];
+    const alternate = monthTicks.length % 2 ? ' class="alternate"' : '';
+    monthTicks.push(`<g transform="translate(${r1(x)} ${r1(y + 4)})">
+      <path d="M0 0v9" stroke="${t.faint}" stroke-opacity=".75" stroke-linecap="round"/>
+      <text${alternate} y="32" fill="${t.muted}" text-anchor="middle">${label}</text>
+    </g>`);
+  }
+
+  const [, base] = coords(peak.week + .5, peak.weekday + .5);
+  const py = r1(base - height(peak.count));
+  const ty = r1(baseline + extra);
+  const leader = s.best.count === 0 ? '' : `
+    <path d="M${px} ${py} V${r1(ty + 15)} q0 -14 ${direction * 14} -14 H${r1(tx - direction * 12)}" stroke="${t.accentText}" fill="none" stroke-width="1.5"/>
+    <circle cx="${px}" cy="${py}" r="8" fill="${t.bg}" stroke="${t.accentText}" stroke-width="1.5"/>
+    <circle cx="${px}" cy="${py}" r="3.5" fill="${t.accentText}"/>
+    <g text-anchor="${direction === 1 ? 'start' : 'end'}" transform="translate(${tx} ${ty})">
+      <text class="day" y="-19" fill="${t.muted}">${pretty(peak.date)}</text>
+      <text class="value" y="6" fill="${t.accentText}">${fmt(peak.count)} ${peak.count === 1 ? 'contribution' : 'contributions'}</text>
+    </g>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">
+<title>${esc(title)}</title>
+<defs>
+  <style>
+    text { font-family: ${FONT}; }
+    .serif { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; }
+    .months { font-size: 17px; }
+    .day { font-size: 17px; }
+    .value { font-size: 20px; font-weight: 500; }
+    .compact { display: none; }
+    @media (max-width: 610px) {
+      .compact { display: inline; }
+      .wide, .alternate { display: none; }
+      .months { font-size: 34px; }
+      .day { font-size: 34px; transform: translateY(-16px); }
+      .value { font-size: 36px; }
     }
-    lastMonth = m;
-  }
-
-  // Callout on the tallest day.
-  const bestCell = s.grid.find((g) => g.date === s.best.date);
-  let callout = '';
-  if (bestCell) {
-    const [bx, by] = pos(bestCell.week, bestCell.weekday);
-    const tx = bx + u[0] / 2 + v[0] / 2;
-    const ty = by + u[1] / 2 + v[1] / 2 - height(bestCell.count);
-    const lx = tx - 40;
-    const ly = Math.max(60, ty - 70);
-    callout = `<g class="fade" style="animation-delay:${200 + (bestCell.week + bestCell.weekday) * 32 + 900}ms">
-  <line x1="${r1(tx)}" y1="${r1(ty - 4)}" x2="${r1(lx)}" y2="${r1(ly + 6)}" stroke="${t.muted}" stroke-width="1"/>
-  <circle cx="${r1(tx)}" cy="${r1(ty - 4)}" r="3" fill="${t.text}"/>
-  <text x="${r1(lx)}" y="${r1(ly)}" font-size="13" font-weight="600" fill="${t.text}" text-anchor="end">${fmt(bestCell.count)} contributions</text>
-  <text x="${r1(lx)}" y="${r1(ly - 17)}" font-size="12" fill="${t.muted}" text-anchor="end">${pretty(bestCell.date)}</text>
-</g>`;
-  }
-
-  const legend = t.levels
-    .map((c, k) => `<rect x="${W - 40 - (5 - k) * 18}" y="42" width="12" height="12" rx="2.5" fill="${c}"/>`)
-    .join('');
-
-  const body = `<text class="mono fade" x="40" y="52" font-size="12" letter-spacing="1.8" fill="${t.muted}">CONTRIBUTION SKYLINE · LAST 12 MONTHS</text>
-<text class="fade" style="animation-delay:150ms" x="40" y="88" font-size="30" font-weight="700" fill="${t.text}">${fmt(s.total)} contributions</text>
-<text class="fade" style="animation-delay:300ms" x="40" y="114" font-size="14.5" fill="${t.muted}">${s.active} active days · ${s.current.length}-day streak running · peak ${s.best.count} in a day</text>
+  </style>
+  <radialGradient id="ambient" cx="70%" cy="70%" r="80%">
+    <stop stop-color="${t.accent}" stop-opacity=".13"/>
+    <stop offset="1" stop-color="${t.accent}" stop-opacity="0"/>
+  </radialGradient>${surfaces}
+</defs>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="33" fill="${t.bg}"/>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="33" fill="url(#ambient)" stroke="${t.border}" stroke-width="1.5"/>
+<g class="wide">
+  <text class="serif" x="48" y="72" font-size="52" fill="${t.accentText}">${fmt(s.total)}<tspan font-size="38" fill="${t.text}"> contributions</tspan></text>
+  <text x="50" y="106" font-size="19" fill="${t.muted}">${dates}</text>
+  <g text-anchor="end">
+    <text class="serif" x="925" y="70" font-size="46" fill="${t.accentText}">${s.active}</text>
+    <text x="925" y="103" font-size="19" fill="${t.muted}">active days</text>
+    <text class="serif" x="1148" y="70" font-size="46" fill="${t.accentText}">${s.current.length}<tspan font-size="28"> ${s.current.length === 1 ? 'day' : 'days'}</tspan></text>
+    <text x="1148" y="103" font-size="19" fill="${t.muted}">current streak</text>
+  </g>
+</g>
+<g class="compact">
+  <text class="serif" x="42" y="85" font-size="78" fill="${t.accentText}">${fmt(s.total)}<tspan font-size="51" fill="${t.text}"> contributions</tspan></text>
+  <text x="1145" y="51" font-size="38" text-anchor="end" fill="${t.muted}">${s.active} active days</text>
+  <text x="1145" y="98" font-size="38" text-anchor="end" fill="${t.muted}">${s.current.length}-day streak</text>
+</g>
 ${prisms}
-${labels.join('\n')}
-${callout}
-<text x="${W - 40 - 5 * 18 - 10}" y="52" font-size="11.5" fill="${t.faint}" text-anchor="end">less</text>${legend}<text x="${W - 40 + 4}" y="52" font-size="11.5" fill="${t.faint}">more</text>`;
-
-  return svg(W, H, t, body, `Isometric skyline of ${fmt(s.total)} contributions over the last 12 months.`);
+<g class="months">${monthTicks.join('\n')}</g>
+${leader}
+</svg>
+`;
 }
 
 /* ------------------------------------------------------------------- main -- */
@@ -701,15 +718,17 @@ async function main() {
     data = JSON.parse(readFileSync(DATA_FILE, 'utf8'));
   } else {
     data = await fetchCalendar();
-    mkdirSync(dirname(DATA_FILE), { recursive: true });
-    writeFileSync(DATA_FILE, `${JSON.stringify(data)}\n`);
   }
 
   const s = computeStats(data);
+  if (!offline) {
+    mkdirSync(dirname(DATA_FILE), { recursive: true });
+    writeFileSync(DATA_FILE, `${JSON.stringify(data)}\n`);
+  }
   mkdirSync(OUT_DIR, { recursive: true });
   for (const [name, theme] of Object.entries(THEMES)) {
     clipSeq = 0;
-    writeFileSync(join(OUT_DIR, `header-${name}.svg`), header(s, { ...theme, ...HEADER_THEMES[name] }));
+    writeFileSync(join(OUT_DIR, `header-${name}.svg`), header(s, theme));
     writeFileSync(join(OUT_DIR, `stats-${name}.svg`), stats(s, theme));
     writeFileSync(join(OUT_DIR, `growth-${name}.svg`), growth(s, theme));
     writeFileSync(join(OUT_DIR, `weekdays-${name}.svg`), weekdays(s, theme));
@@ -730,7 +749,9 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}
