@@ -28,7 +28,7 @@
 </style>
 <rect x="0.5" y="0.5" width="589" height="319" rx="12" fill="#fffaf3" stroke="#dfcfbf"/>
 <text class="mono" x="40" y="50" font-size="12" letter-spacing="1.8" fill="#54463d">CONTRIBUTIONS PER YEAR</text>
-<text x="40" y="78" font-size="14" fill="#675447">10,188 since joining GitHub</text>
+<text x="40" y="78" font-size="14" fill="#675447">10,190 since joining GitHub</text>
 <g class="pop" style="animation-delay:1500ms"><rect x="430" y="28" width="120" height="34" rx="17" fill="#9a4921" fill-opacity=".16" stroke="#9a4921"/><text x="490" y="51" font-size="16" font-weight="700" fill="#85421d" text-anchor="middle">×14 vs 2025</text></g>
 <line x1="48" x2="550" y1="268" y2="268" stroke="#dfcfbf"/>
 <rect class="grow-y" style="animation-delay:400ms" x="85.7" y="265" width="92" height="3" rx="5" fill="#dc8950"/>
